@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Noto Sans TC", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Fraunces", "Noto Sans TC", Georgia, serif;
+}
+
+:root {
+  color-scheme: light;
+  --semi-bg: #faf7f2;
+  --semi-surface: #fffdfa;
+  --semi-ink: #2c302e;
+  --semi-muted: #666c68;
+  --semi-line: #e7e1d7;
+  --semi-accent: #2c302e;
+  --semi-sage: #a3b18a;
+  --semi-terracotta: #c97b63;
+  --semi-sky: #7a93ac;
+  --semi-sand: #d4a373;
+  --semi-lavender: #a89bb9;
+}
+
+html,
+body {
+  min-height: 100%;
+  font-family: var(--font-sans);
+  background-color: var(--semi-bg);
+  color: var(--semi-ink);
+}
+
+.semi-paper-canvas {
+  background-color: #faf7f2;
+  background-image:
+    linear-gradient(rgba(250, 247, 242, 0.72), rgba(250, 247, 242, 0.84)),
+    url('/assets/board-texture.png');
+  background-size: auto, 420px 420px;
+  background-repeat: repeat;
+}
+
+.semi-card-shadow {
+  box-shadow:
+    0 1px 2px rgba(44, 48, 46, 0.04),
+    0 8px 24px -14px rgba(44, 48, 46, 0.14);
+}
+
+.semi-card-shadow:hover {
+  box-shadow:
+    0 2px 6px rgba(44, 48, 46, 0.06),
+    0 14px 32px -14px rgba(44, 48, 46, 0.2);
+}
+
+@keyframes noteEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-note-enter {
+  animation: noteEnter 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes modalFade {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-modal-enter {
+  animation: modalFade 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes reactionPop {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.18);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-reaction-pop {
+  animation: reactionPop 0.22s ease-out;
+}
+
+/* Clean custom scrollbars for shelf columns */
+.semi-scroll::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+
+.semi-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.semi-scroll::-webkit-scrollbar-thumb {
+  background: rgba(44, 48, 46, 0.16);
+  border-radius: 999px;
+}
+
+.semi-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(44, 48, 46, 0.28);
+}
+
+/* Masonry support */
+.semi-masonry {
+  column-gap: 1.25rem;
+}
+
+.semi-masonry > * {
+  break-inside: avoid;
+  margin-bottom: 1.25rem;
+}
